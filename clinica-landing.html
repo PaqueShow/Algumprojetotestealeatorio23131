@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espaço Lavare — Clínica de Pés e Mãos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════
+       TOKENS
+    ══════════════════════════════════════ */
+    :root {
+      --cream:   #F5EFE6;
+      --sand:    #E1D4C2;
+      --stone:   #BEB5A9;
+      --bark:    #291C0E;
+      --bark70:  rgba(41,28,14,.70);
+      --bark40:  rgba(41,28,14,.40);
+      --bark15:  rgba(41,28,14,.15);
+      --bark06:  rgba(41,28,14,.06);
+      --white:   #FFFFFF;
+      --ease:    cubic-bezier(0.19,1,0.22,1);
+      --r:       12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--cream);
+      color: var(--bark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ══════════════════════════════════════
+       WHATSAPP FLOAT
+    ══════════════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      display: flex; align-items: center; gap: 12px;
+      background: #25D366; color: #fff;
+      padding: 14px 22px 14px 18px;
+      border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(37,211,102,.35);
+      font-size: .82rem; font-weight: 500; letter-spacing: .04em;
+      transition: transform .3s var(--ease), box-shadow .3s;
+      cursor: pointer;
+    }
+    .wa-float:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 48px rgba(37,211,102,.45);
+    }
+    .wa-float svg { flex-shrink: 0; }
+
+    /* pulse ring */
+    .wa-float::before {
+      content: '';
+      position: absolute; inset: -6px; border-radius: 50px;
+      border: 2px solid rgba(37,211,102,.4);
+      animation: waPulse 2s ease-out infinite;
+    }
+    @keyframes waPulse {
+      0%   { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 800;
+      padding: 20px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: padding .4s var(--ease), background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+    nav.solid {
+      padding: 14px 48px;
+      background: rgba(245,239,230,.92);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--bark15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 500; letter-spacing: .12em;
+      color: var(--bark);
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: .72rem; font-weight: 400; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--bark40);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--bark); }
+    .nav-wa {
+      display: flex; align-items: center; gap: 9px;
+      background: #25D366; color: #fff;
+      font-size: .7rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 11px 22px; border-radius: 50px;
+      transition: transform .3s var(--ease), box-shadow .3s;
+    }
+    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+    /* Hamburger */
+    .nav-ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .nav-ham span { display: block; width: 24px; height: 1.5px; background: var(--bark); transition: all .3s; }
+    .nav-ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-ham.open span:nth-child(2) { opacity: 0; }
+    .nav-ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mob-menu {
+      position: fixed; inset: 0; z-index: 700;
+      background: var(--cream);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 40px;
+      transform: translateY(-100%);
+      transition: transform .5s var(--ease);
+    }
+    .mob-menu.open { transform: none; }
+    .mob-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; letter-spacing: .05em;
+      color: var(--bark); text-decoration: none;
+    }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+
+    /* Left — text panel */
+    .hero-text {
+      background: var(--cream);
+      padding: 160px 64px 80px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; z-index: 2;
+    }
+
+    /* Right — photo panel */
+    .hero-photo {
+      position: relative; overflow: hidden;
+      background: var(--bark);
+    }
+    .hero-photo-img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: .85;
+      filter: saturate(.85);
+      animation: heroZoom 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    @keyframes heroZoom {
+      from { transform: scale3d(1.04,1.04,1); }
+      to   { transform: scale3d(1.10,1.10,1); }
+    }
+
+    /* Photo overlay gradient */
+    .hero-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 20%);
+    }
+
+
+    /* Text content */
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: .62rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--bark40); margin-bottom: 28px;
+    }
+    .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--bark40); }
+
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 6vw, 7rem);
+      font-weight: 300; line-height: .92; letter-spacing: -.02em;
+      margin-bottom: 28px;
+    }
+    .hero-h1 .row { display: block; overflow: hidden; }
+    .hero-h1 .row span { display: block; }
+    .hero-h1 .row:nth-child(2) span { font-style: italic; }
+
+    .hero-desc {
+      font-size: 1rem; line-height: 1.85; color: var(--bark40);
+      max-width: 380px; margin-bottom: 44px;
+    }
+
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+    }
+
+    /* ══════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; font-weight: 500; letter-spacing: .18em;
+      text-transform: uppercase; padding: 16px 36px;
+      border-radius: 50px; transition: transform .3s var(--ease), box-shadow .3s;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: var(--bark); color: var(--cream);
+      box-shadow: 0 4px 20px var(--bark15);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 36px var(--bark40); }
+    .btn-outline {
+      background: transparent; color: var(--bark);
+      border: 1px solid var(--bark40);
+    }
+    .btn-outline:hover { background: var(--bark06); box-shadow: none; }
+    .btn-wa {
+      background: #25D366; color: #fff;
+      box-shadow: 0 4px 20px rgba(37,211,102,.25);
+    }
+    .btn-wa:hover { box-shadow: 0 10px 36px rgba(37,211,102,.4); }
+
+    /* ══════════════════════════════════════
+       SECTION COMMONS
+    ══════════════════════════════════════ */
+    .section { padding: 100px 48px; }
+    .section-sm { padding: 72px 48px; }
+
+    .sec-label {
+      display: flex; align-items: center; gap: 14px;
+      font-size: .6rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--bark40); margin-bottom: 20px;
+    }
+    .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--stone); }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300; line-height: 1; letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .sec-title em { font-style: italic; }
+
+    .sec-sub {
+      font-size: .92rem; line-height: 1.85; color: var(--bark40);
+      max-width: 480px;
+    }
+
+    /* GSAP vai animar — js-ready esconde antes do GSAP carregar */
+    .js-ready [data-r] { visibility: hidden; }
+
+    /* ══════════════════════════════════════
+       DIFERENCIAIS STRIP
+    ══════════════════════════════════════ */
+    .strip {
+      background: var(--bark);
+      padding: 0 48px;
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .strip-item {
+      padding: 44px 32px;
+      border-right: 1px solid rgba(225,212,194,.08);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(225,212,194,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .strip-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 500; color: var(--sand);
+    }
+    .strip-desc {
+      font-size: .78rem; line-height: 1.75; color: rgba(225,212,194,.45);
+    }
+
+    /* ══════════════════════════════════════
+       SERVIÇOS
+    ══════════════════════════════════════ */
+    .servicos-wrap {
+      background: var(--white);
+    }
+    .servicos-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 100px 48px;
+    }
+    .servicos-head {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 64px; gap: 24px;
+    }
+
+    .srv-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+
+    .srv-card {
+      background: var(--cream);
+      border-radius: var(--r);
+      padding: 40px 36px;
+      position: relative; overflow: hidden;
+      transition: transform .4s var(--ease), box-shadow .4s;
+      cursor: default;
+    }
+    .srv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px var(--bark15);
+    }
+
+    /* top accent bar */
+    .srv-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--bark);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+    .srv-card:hover::before { transform: scaleX(1); }
+
+    .srv-icon-box {
+      width: 52px; height: 52px;
+      background: var(--sand); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 24px;
+    }
+    .srv-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 500; margin-bottom: 12px;
+    }
+    .srv-desc {
+      font-size: .82rem; line-height: 1.8; color: var(--bark40);
+      margin-bottom: 28px;
+    }
+    .srv-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 20px; border-top: 1px solid var(--bark15);
+    }
+    .srv-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+    }
+    .srv-cta {
+      font-size: .65rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--bark40);
+      transition: color .25s, gap .25s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .srv-card:hover .srv-cta { color: var(--bark); gap: 10px; }
+
+    /* ══════════════════════════════════════
+       GALERIA
+    ══════════════════════════════════════ */
+    .galeria-wrap {
+      background: var(--cream);
+    }
+    .galeria-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 100px 48px;
+    }
+    .galeria-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px; gap: 24px;
+    }
+
+    /* Filter tabs */
+    .gal-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .gal-tab {
+      font-size: .65rem; font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--bark40);
+      padding: 9px 20px; border-radius: 50px;
+      border: 1px solid var(--bark15);
+      background: transparent; cursor: pointer;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .gal-tab.active,
+    .gal-tab:hover {
+      background: var(--bark); color: var(--cream); border-color: var(--bark);
+    }
+
+    /* Masonry-style grid */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 12px;
+    }
+    .gal-item {
+      border-radius: 10px; overflow: hidden;
+      background: var(--sand);
+      position: relative; cursor: pointer;
+      transition: transform .4s var(--ease);
+    }
+    .gal-item:hover { transform: scale(1.02); z-index: 2; }
+    .gal-item.tall  { grid-row: span 2; }
+    .gal-item.wide  { grid-column: span 2; }
+
+    /* SVG placeholder artwork inside gallery cells */
+    .gal-art {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--sand);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 400; font-style: italic;
+      color: var(--bark40); flex-direction: column; gap: 8px;
+      position: relative;
+    }
+    .gal-art svg { opacity: .22; }
+    .gal-art-lbl {
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--bark25); position: absolute; bottom: 16px; left: 16px;
+    }
+
+    /* Custom colors per cell */
+    .gc1 { background: #D9CCB9; }
+    .gc2 { background: #C8BBA8; }
+    .gc3 { background: #E8DDD0; }
+    .gc4 { background: #BFB6A8; }
+    .gc5 { background: #D2C8BA; }
+    .gc6 { background: #E4DAD0; }
+    .gc7 { background: #CAC1B3; }
+    .gc8 { background: #DDD3C7; }
+
+    /* hover overlay */
+    .gal-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(41,28,14,.35);
+      opacity: 0; transition: opacity .35s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gal-item:hover::after { opacity: 1; }
+    .gal-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .35s;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(245,239,230,.9);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(41,28,14,.92);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+    }
+    .lightbox.open { visibility: visible; }
+    .lightbox-inner {
+      max-width: 700px; width: 90%;
+      background: var(--cream); border-radius: 16px;
+      overflow: hidden;
+    }
+    .lb-art {
+      height: 400px; background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic; color: var(--bark40);
+    }
+    .lb-info { padding: 28px 32px; }
+    .lb-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; margin-bottom: 8px; }
+    .lb-desc  { font-size: .82rem; color: var(--bark40); line-height: 1.7; margin-bottom: 20px; }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(245,239,230,.12); border: 1px solid rgba(225,212,194,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--cream); cursor: pointer;
+      transition: background .25s;
+    }
+    .lightbox-close:hover { background: rgba(245,239,230,.25); }
+
+
+    /* ══════════════════════════════════════
+       SOBRE / CLÍNICA
+    ══════════════════════════════════════ */
+    .sobre-wrap {
+      background: var(--bark);
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .sobre-text {
+      padding: 100px 80px 100px 64px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .sobre-label {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--stone); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sobre-label::before { content: ''; width: 28px; height: 1px; background: var(--stone); }
+    .sobre-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+      font-weight: 300; line-height: 1; letter-spacing: -.02em;
+      color: var(--sand); margin-bottom: 32px;
+    }
+    .sobre-title em { display: block; font-style: italic; }
+    .sobre-body {
+      font-size: .88rem; line-height: 2; color: rgba(225,212,194,.5);
+      margin-bottom: 48px;
+    }
+
+    /* Right: info cards */
+    .sobre-info {
+      padding: 80px 64px 80px 48px;
+      display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    }
+    .info-card {
+      background: rgba(225,212,194,.06);
+      border: 1px solid rgba(225,212,194,.08);
+      border-radius: 12px;
+      padding: 28px 32px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: background .3s;
+    }
+    .info-card:hover { background: rgba(225,212,194,.10); }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(225,212,194,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 500; color: var(--sand);
+      margin-bottom: 6px;
+    }
+    .info-card-body {
+      font-size: .78rem; line-height: 1.7; color: rgba(225,212,194,.45);
+    }
+    .info-card a { color: rgba(225,212,194,.6); transition: color .25s; }
+    .info-card a:hover { color: var(--sand); }
+
+    /* Sobre stats removidos — mantidos apenas info-cards */
+
+    /* ══════════════════════════════════════
+       LOCALIZAÇÃO
+    ══════════════════════════════════════ */
+    .local-wrap {
+      background: var(--cream);
+    }
+    .local-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 100px 48px;
+    }
+    .local-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px;
+      align-items: stretch;
+    }
+    .local-map-col {
+      display: flex; flex-direction: column;
+      min-height: 480px;
+    }
+    .local-map-col iframe {
+      flex: 1; width: 100%; min-height: 420px;
+      border: none; border-radius: 16px;
+      box-shadow: 0 12px 48px rgba(41,28,14,.12);
+      display: block;
+    }
+    .local-details { display: flex; flex-direction: column; gap: 24px; }
+    .local-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300; line-height: 1; margin-bottom: 8px;
+    }
+    .local-sub { font-size: .88rem; line-height: 1.8; color: var(--bark40); margin-bottom: 16px; }
+
+    .local-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px 0; border-bottom: 1px solid var(--bark15);
+    }
+    .local-row:first-of-type { border-top: 1px solid var(--bark15); }
+    .local-row-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--sand); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .local-row-title { font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+    .local-row-body  { font-size: .82rem; line-height: 1.7; color: var(--bark40); }
+
+    .map-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .68rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--bark);
+      border-bottom: 1px solid var(--bark40); padding-bottom: 2px;
+      transition: opacity .25s;
+    }
+    .map-link:hover { opacity: .6; }
+
+    /* ══════════════════════════════════════
+       CTA FINAL
+    ══════════════════════════════════════ */
+    .cta-final {
+      background: var(--bark);
+      padding: 120px 48px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-final-deco {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      border: 1px solid rgba(225,212,194,.06);
+      pointer-events: none;
+    }
+    .cta-final-deco::before {
+      content: ''; position: absolute; inset: 60px; border-radius: 50%;
+      border: 1px solid rgba(225,212,194,.04);
+    }
+    .cta-tag {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--stone); margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .cta-tag::before, .cta-tag::after { content: ''; display: block; width: 36px; height: 1px; background: var(--stone); }
+    .cta-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 300; line-height: .95; letter-spacing: -.02em;
+      color: var(--sand); margin-bottom: 20px;
+    }
+    .cta-h2 em { font-style: italic; display: block; }
+    .cta-desc { font-size: .9rem; line-height: 1.8; color: rgba(225,212,194,.45); margin-bottom: 48px; }
+    .cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .btn-sand {
+      background: var(--sand); color: var(--bark);
+      box-shadow: 0 4px 20px rgba(225,212,194,.15);
+    }
+    .btn-sand:hover { box-shadow: 0 10px 40px rgba(225,212,194,.3); }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: #1A1007;
+      padding: 72px 48px 40px;
+      color: var(--sand);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px; margin-bottom: 60px; padding-bottom: 60px;
+      border-bottom: 1px solid rgba(225,212,194,.06);
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; letter-spacing: .1em;
+      display: block; margin-bottom: 16px;
+    }
+    .footer-about { font-size: .8rem; line-height: 1.85; color: rgba(225,212,194,.3); max-width: 220px; }
+    .footer-col-lbl { font-size: .58rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: rgba(225,212,194,.2); margin-bottom: 22px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .footer-col a { font-size: .82rem; color: rgba(225,212,194,.45); transition: color .25s; }
+    .footer-col a:hover { color: var(--sand); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-copy { font-size: .68rem; color: rgba(225,212,194,.2); letter-spacing: .06em; }
+    .footer-social { display: flex; gap: 24px; }
+    .footer-social a { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(225,212,194,.3); transition: color .25s; }
+    .footer-social a:hover { color: var(--sand); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      nav { padding: 18px 24px; }
+      nav.solid { padding: 14px 24px; }
+      .nav-links, .nav-wa { display: none; }
+      .nav-ham { display: flex; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 120px 24px 80px; }
+      .hero-photo { display: none; }
+
+      .strip { grid-template-columns: repeat(2,1fr); padding: 0 24px; }
+      .strip-item:nth-child(2) { border-right: none; }
+
+      .section, .section-sm { padding: 72px 24px; }
+      .servicos-inner, .galeria-inner, .avaliacoes-inner, .local-inner { padding: 72px 24px; }
+
+      .servicos-head { flex-direction: column; align-items: flex-start; }
+      .srv-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .gal-grid { grid-template-columns: repeat(2,1fr); grid-auto-rows: 180px; }
+
+      .sobre-wrap { grid-template-columns: 1fr; }
+      .sobre-text { padding: 72px 24px; }
+      .sobre-info { padding: 0 24px 72px; }
+
+      .local-grid { grid-template-columns: 1fr; }
+      .local-map-col { min-height: 300px; }
+      .local-map-col iframe { min-height: 300px; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .cta-final { padding: 80px 24px; }
+    }
+
+    @media (max-width: 640px) {
+      .strip { grid-template-columns: 1fr; padding: 0; }
+      .strip-item { border-right: none; border-bottom: 1px solid rgba(225,212,194,.08); }
+      .gal-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+      .gal-item.wide { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lbClose">✕</button>
+    <div class="lightbox-inner">
+      <div class="lb-art" id="lbArt"></div>
+      <div class="lb-info">
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-desc"  id="lbDesc"></div>
+        <a href="#agendar" class="btn btn-primary" onclick="closeLb()">Agendar este serviço →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mob-menu" id="mobMenu">
+    <a href="#servicos"    onclick="closeMob()">Serviços</a>
+    <a href="#galeria"     onclick="closeMob()">Galeria</a>
+    <a href="#sobre"       onclick="closeMob()">Sobre</a>
+    <a href="#localizacao" onclick="closeMob()">Localização</a>
+    <a href="#agendar"     onclick="closeMob()" class="btn btn-wa" style="margin-top:8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Espaço Lavare</a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+    </ul>
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Espaço%20Lavare." class="nav-wa" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar
+    </a>
+    <div class="nav-ham" id="navHam">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <p class="hero-tag">Espaço Lavare · São Paulo</p>
+      <h1 class="hero-h1">
+        <span class="row"><span>Cuidado</span></span>
+        <span class="row"><span>que eleva</span></span>
+        <span class="row"><span>você.</span></span>
+      </h1>
+      <p class="hero-desc">
+        Tratamentos especializados de manicure e pedicure em um ambiente
+        projetado para higiene, conforto e resultados impecáveis.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" class="btn btn-wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <!-- SVG placeholder representing a clean nail studio aesthetic -->
+      <svg width="100%" height="100%" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+        <rect width="800" height="800" fill="#1E140A"/>
+        <!-- Soft gradient wash -->
+        <radialGradient id="hg" cx="60%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#3A2516" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#120C06" stop-opacity="1"/>
+        </radialGradient>
+        <rect width="800" height="800" fill="url(#hg)"/>
+        <!-- Decorative circles -->
+        <circle cx="580" cy="320" r="260" fill="none" stroke="#BEB5A9" stroke-width=".6" opacity=".18"/>
+        <circle cx="580" cy="320" r="200" fill="none" stroke="#BEB5A9" stroke-width=".6" opacity=".12"/>
+        <circle cx="580" cy="320" r="140" fill="none" stroke="#BEB5A9" stroke-width=".6" opacity=".08"/>
+        <!-- Horizontal accent lines -->
+        <line x1="0" y1="400" x2="800" y2="400" stroke="#BEB5A9" stroke-width=".4" opacity=".08"/>
+        <line x1="0" y1="440" x2="800" y2="440" stroke="#BEB5A9" stroke-width=".4" opacity=".05"/>
+        <!-- Brand text -->
+        <text x="580" y="330" font-family="Georgia,serif" font-size="22" fill="#E1D4C2" opacity=".25" text-anchor="middle" font-style="italic">Espaço Lavare</text>
+        <text x="580" y="360" font-family="Georgia,serif" font-size="11" fill="#BEB5A9" opacity=".18" text-anchor="middle" letter-spacing="4">SÃO PAULO · DESDE 2013</text>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- ── DIFERENCIAIS STRIP ── -->
+  <div class="strip">
+    <div class="strip-item" data-r>
+      <div class="strip-icon">✦</div>
+      <div class="strip-title">Higiene rigorosa</div>
+      <div class="strip-desc">Autoclave, materiais descartáveis e protocolo de biossegurança em cada atendimento.</div>
+    </div>
+    <div class="strip-item" data-r class="t1">
+      <div class="strip-icon">◈</div>
+      <div class="strip-title">Profissionais certificadas</div>
+      <div class="strip-desc">Equipe treinada com cursos de especialização nacionais e internacionais.</div>
+    </div>
+    <div class="strip-item" data-r class="t2">
+      <div class="strip-icon">◉</div>
+      <div class="strip-title">Produtos premium</div>
+      <div class="strip-desc">Apenas marcas selecionadas, livres de substâncias nocivas e com fórmulas avançadas.</div>
+    </div>
+    <div class="strip-item" data-r class="t3">
+      <div class="strip-icon">◌</div>
+      <div class="strip-title">Ambiente exclusivo</div>
+      <div class="strip-desc">Espaço desenhado para relaxamento total com iluminação, música e aromas únicos.</div>
+    </div>
+  </div>
+
+  <!-- ── SERVIÇOS ── -->
+  <section class="servicos-wrap" id="servicos">
+    <div class="servicos-inner">
+      <div class="servicos-head">
+        <div>
+          <div class="sec-label" data-r>Nossos serviços</div>
+          <h2 class="sec-title" data-r class="t1">Manicure &amp;<br/><em>Pedicure</em></h2>
+          <p class="sec-sub" data-r class="t2">Tratamentos para mãos e pés com técnica, cuidado e produtos de alto padrão.</p>
+        </div>
+        <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20agendar%20um%20serviço." target="_blank" class="btn btn-wa" data-r>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar agora
+        </a>
+      </div>
+
+      <div class="srv-grid">
+        <div class="srv-card" data-r>
+          <div class="srv-icon-box">💅</div>
+          <div class="srv-name">Manicure Clássica</div>
+          <div class="srv-desc">Cutilagem precisa, lixamento, base e esmaltação com esmaltes premium de longa duração.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 65</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+        <div class="srv-card" data-r class="t1">
+          <div class="srv-icon-box">🦶</div>
+          <div class="srv-name">Pedicure Completa</div>
+          <div class="srv-desc">Tratamento completo dos pés com esfoliação, hidratação intensiva, cutilagem e esmaltação.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 80</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+        <div class="srv-card" data-r class="t2">
+          <div class="srv-icon-box">💎</div>
+          <div class="srv-name">Blindagem de Unhas</div>
+          <div class="srv-desc">Reforço com fibra ou gel para proteger, alongar e fortalecer as unhas por até 4 semanas.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 120</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+        <div class="srv-card" data-r class="t3">
+          <div class="srv-icon-box">🌿</div>
+          <div class="srv-name">Spa Aromaterapia</div>
+          <div class="srv-desc">Ritual de 90 min com escalda-pés, esfoliação com sais, massagem com óleos e hidratação profunda.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 180</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+        <div class="srv-card" data-r class="t4">
+          <div class="srv-icon-box">✨</div>
+          <div class="srv-name">Nail Art Premium</div>
+          <div class="srv-desc">Designs exclusivos com pintura artística, stamps, foils e pedras para ocasiões especiais.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 95</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+        <div class="srv-card" data-r class="t5">
+          <div class="srv-icon-box">⚕️</div>
+          <div class="srv-name">Podologia Estética</div>
+          <div class="srv-desc">Tratamento especializado para calos, unhas encravadas, calosidades e rachaduras.</div>
+          <div class="srv-bottom">
+            <span class="srv-price">A partir de R$ 150</span>
+            <span class="srv-cta">Agendar <span>→</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALERIA ── -->
+  <section class="galeria-wrap" id="galeria">
+    <div class="galeria-inner">
+      <div class="galeria-head">
+        <div>
+          <div class="sec-label" data-r>Nossos trabalhos</div>
+          <h2 class="sec-title" data-r class="t1">Galeria de<br/><em>Trabalhos</em></h2>
+        </div>
+        <div class="gal-tabs" data-r class="t2">
+          <button class="gal-tab active" data-filter="todos">Todos</button>
+          <button class="gal-tab" data-filter="manicure">Manicure</button>
+          <button class="gal-tab" data-filter="pedicure">Pedicure</button>
+          <button class="gal-tab" data-filter="nailart">Nail Art</button>
+        </div>
+      </div>
+
+      <div class="gal-grid" id="galGrid">
+        <!-- Each item carries data for lightbox -->
+        <div class="gal-item tall gc1" data-r data-cat="manicure"
+             data-title="Manicure Francesa Clássica"
+             data-desc="Acabamento impecável com base francesa sobre unhas bem cuidadas. Ideal para ocasiões formais e dia a dia elegante.">
+          <div class="gal-art">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="38" rx="12" ry="18" stroke="#291C0E" stroke-width="1.5"/><ellipse cx="30" cy="38" rx="7" ry="12" stroke="#291C0E" stroke-width="1" stroke-dasharray="2 2"/><circle cx="30" cy="18" r="4" fill="none" stroke="#291C0E" stroke-width="1.5"/></svg>
+            <div class="gal-art-lbl">Manicure</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item gc2" data-r class="t1" data-cat="nailart"
+             data-title="Nail Art Floral"
+             data-desc="Pintura artística delicada com flores minimalistas. Criada à mão pela nossa especialista em nail art.">
+          <div class="gal-art">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="8" stroke="#291C0E" stroke-width="1.5"/><circle cx="24" cy="12" r="4" stroke="#291C0E" stroke-width="1.2"/><circle cx="24" cy="36" r="4" stroke="#291C0E" stroke-width="1.2"/><circle cx="12" cy="24" r="4" stroke="#291C0E" stroke-width="1.2"/><circle cx="36" cy="24" r="4" stroke="#291C0E" stroke-width="1.2"/></svg>
+            <div class="gal-art-lbl">Nail Art</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item gc3" data-r class="t2" data-cat="pedicure"
+             data-title="Pedicure Spa Premium"
+             data-desc="Pedicure completa com escalda-pés, esfoliação e hidratação. Pés renovados com acabamento perfeito.">
+          <div class="gal-art">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M12 36 Q24 20 36 36" stroke="#291C0E" stroke-width="1.5" fill="none"/><circle cx="16" cy="33" r="3.5" fill="none" stroke="#291C0E" stroke-width="1.2"/><circle cx="24" cy="28" r="3.5" fill="none" stroke="#291C0E" stroke-width="1.2"/><circle cx="32" cy="33" r="3.5" fill="none" stroke="#291C0E" stroke-width="1.2"/></svg>
+            <div class="gal-art-lbl">Pedicure</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item wide gc4" data-r class="t1" data-cat="nailart"
+             data-title="Nail Art Geométrica"
+             data-desc="Design geométrico moderno com técnica de fita e esmalte de alta cobertura. Durabilidade de até 3 semanas.">
+          <div class="gal-art">
+            <svg width="80" height="48" viewBox="0 0 80 48" fill="none"><rect x="10" y="10" width="20" height="28" rx="3" stroke="#291C0E" stroke-width="1.5"/><rect x="38" y="16" width="20" height="22" rx="3" stroke="#291C0E" stroke-width="1.5"/><rect x="66" y="8" width="4" height="32" rx="2" fill="#291C0E" opacity=".15"/></svg>
+            <div class="gal-art-lbl">Nail Art</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item gc5" data-r class="t2" data-cat="manicure"
+             data-title="Esmalte Gel Nude"
+             data-desc="Esmaltação em gel de longa duração com tons nude. Acabamento brilhante e uniforme, sem lascas.">
+          <div class="gal-art">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="24" rx="8" ry="12" stroke="#291C0E" stroke-width="1.5"/><path d="M12 14 Q20 8 28 14" stroke="#291C0E" stroke-width="1.2" fill="none"/></svg>
+            <div class="gal-art-lbl">Manicure</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item tall gc6" data-r class="t3" data-cat="pedicure"
+             data-title="Pedicure Podológica"
+             data-desc="Tratamento completo com cuidado podológico especializado, ideal para pés que precisam de atenção extra.">
+          <div class="gal-art">
+            <svg width="52" height="64" viewBox="0 0 52 64" fill="none"><ellipse cx="26" cy="40" rx="18" ry="20" stroke="#291C0E" stroke-width="1.5"/><circle cx="16" cy="22" r="5" fill="none" stroke="#291C0E" stroke-width="1.2"/><circle cx="26" cy="18" r="5" fill="none" stroke="#291C0E" stroke-width="1.2"/><circle cx="36" cy="22" r="5" fill="none" stroke="#291C0E" stroke-width="1.2"/></svg>
+            <div class="gal-art-lbl">Pedicure</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item gc7" data-r class="t3" data-cat="nailart"
+             data-title="Nail Art Marble"
+             data-desc="Efeito mármore criado à mão com técnica de aquarela e esmalte. Cada unha é uma obra única.">
+          <div class="gal-art">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="16" ry="16" stroke="#291C0E" stroke-width="1.5"/><path d="M8 20 Q14 12 20 20 Q26 28 32 20" stroke="#291C0E" stroke-width="1" fill="none" stroke-dasharray="3 2"/></svg>
+            <div class="gal-art-lbl">Nail Art</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+
+        <div class="gal-item gc8" data-r class="t4" data-cat="manicure"
+             data-title="Blindagem Completa"
+             data-desc="Blindagem com camada de gel para proteger e fortalecer as unhas naturais. Dura até 4 semanas sem lascas.">
+          <div class="gal-art">
+            <svg width="48" height="40" viewBox="0 0 48 40" fill="none"><path d="M4 34 L12 10 L18 28 L24 14 L30 28 L36 10 L44 34" stroke="#291C0E" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+            <div class="gal-art-lbl">Blindagem</div>
+          </div>
+          <div class="gal-overlay"><div class="gal-overlay-icon">⬡</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── SOBRE / CLÍNICA ── -->
+  <section class="sobre-wrap" id="sobre">
+    <div class="sobre-text">
+      <div class="sobre-label" data-r>Sobre a clínica</div>
+      <h2 class="sobre-title" data-r class="t1">
+        Mais de uma<br/>
+        <em>década de</em><br/>
+        excelência
+      </h2>
+      <p class="sobre-body" data-r class="t2">
+        O Espaço Lavare é especializado em cuidados de pés e mãos com técnica precisa,
+        produtos selecionados e um ambiente pensado para o seu conforto. Cada atendimento
+        segue rigorosos protocolos de higiene e é feito por profissionais certificadas.
+      </p>
+    </div>
+    <div class="sobre-info">
+      <div class="info-card" data-r>
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-card-title">Endereço</div>
+          <div class="info-card-body">Rua das Camélias, 342 — Jardins<br/>São Paulo, SP · CEP 01432-000</div>
+        </div>
+      </div>
+      <div class="info-card" data-r class="t1">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-card-title">Horário de funcionamento</div>
+          <div class="info-card-body">
+            Segunda a Sexta: 9h – 19h<br/>
+            Sábado: 9h – 17h<br/>
+            Domingo: fechado
+          </div>
+        </div>
+      </div>
+      <div class="info-card" data-r class="t2">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-card-title">Contato</div>
+          <div class="info-card-body">
+            <a href="tel:+5511999999999">(11) 99999-9999</a><br/>
+            <a href="https://wa.me/5511999999999" target="_blank">WhatsApp: clique para chamar</a><br/>
+            <a href="mailto:contato@espacolavare.com.br">contato@espacolavare.com.br</a>
+          </div>
+        </div>
+      </div>
+      <div class="info-card" data-r class="t3">
+        <div class="info-icon">🅿️</div>
+        <div>
+          <div class="info-card-title">Estacionamento</div>
+          <div class="info-card-body">Estacionamento gratuito para clientes no período de atendimento. Fácil acesso por metrô e ônibus.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOCALIZAÇÃO / MAPA ── -->
+  <section class="local-wrap" id="localizacao">
+    <div class="local-inner">
+      <div class="local-grid">
+        <div class="local-details">
+          <div>
+            <div class="sec-label" data-r>Como nos encontrar</div>
+            <h2 class="local-title" data-r class="t1">Onde<br/><em>estamos</em></h2>
+            <p class="local-sub" data-r class="t2">Localizado no coração dos Jardins, em São Paulo. Fácil acesso por transporte público e com estacionamento próprio.</p>
+          </div>
+
+          <div data-r class="t2">
+            <div class="local-row">
+              <div class="local-row-icon">📍</div>
+              <div>
+                <div class="local-row-title">Endereço</div>
+                <div class="local-row-body">Rua das Camélias, 342<br/>Jardins — São Paulo, SP<br/>CEP 01432-000</div>
+              </div>
+            </div>
+            <div class="local-row">
+              <div class="local-row-icon">🚇</div>
+              <div>
+                <div class="local-row-title">Metrô mais próximo</div>
+                <div class="local-row-body">Estação Consolação (Linha 2 – Verde)<br/>5 minutos a pé</div>
+              </div>
+            </div>
+            <div class="local-row">
+              <div class="local-row-icon">🕐</div>
+              <div>
+                <div class="local-row-title">Horários</div>
+                <div class="local-row-body">Seg – Sex: 9h às 19h<br/>Sábado: 9h às 17h</div>
+              </div>
+            </div>
+          </div>
+
+          <div data-r class="t3">
+            <a href="https://maps.google.com" target="_blank" class="btn btn-primary" style="display:inline-flex">
+              Ver no Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <!-- Map embed (swap src for real Google Maps embed URL) -->
+        <div class="local-map-col" data-r="r">
+          <iframe
+            src="https://maps.google.com/maps?q=Rua+das+Cam%C3%A9lias+342+Jardins+S%C3%A3o+Paulo&output=embed&z=15"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Espaço Lavare">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section class="cta-final" id="agendar">
+    <div class="cta-final-deco"></div>
+    <div class="cta-tag" data-r>Pronta para começar?</div>
+    <h2 class="cta-h2" data-r class="t1">
+      Agende sua
+      <em>visita hoje</em>
+    </h2>
+    <p class="cta-desc" data-r class="t2">
+      Resposta em até 2 horas. Avaliação gratuita para novas clientes.<br/>
+      Cancele ou remarque com até 24h de antecedência sem custo.
+    </p>
+    <div class="cta-btns" data-r class="t3">
+      <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Espaço%20Lavare." target="_blank" class="btn btn-wa" style="font-size:.78rem;padding:18px 40px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+      <a href="tel:+5511999999999" class="btn btn-outline" style="color:var(--sand);border-color:rgba(225,212,194,.25);font-size:.78rem;padding:18px 40px">
+        📞 (11) 99999-9999
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">Espaço Lavare</span>
+        <p class="footer-about">Cuidado especializado em pés e mãos para quem valoriza cada detalhe da vida. Desde 2013 em São Paulo.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-lbl">Serviços</div>
+        <ul>
+          <li><a href="#servicos">Manicure</a></li>
+          <li><a href="#servicos">Pedicure</a></li>
+          <li><a href="#servicos">Blindagem</a></li>
+          <li><a href="#servicos">Spa</a></li>
+          <li><a href="#servicos">Podologia</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-lbl">Empresa</div>
+        <ul>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-lbl">Contato</div>
+        <ul>
+          <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+          <li><a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a></li>
+          <li><a href="mailto:contato@espacolavare.com.br">E-mail</a></li>
+          <li><a href="#localizacao">Jardins — São Paulo, SP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Espaço Lavare. Todos os direitos reservados.</div>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── WHATSAPP FLOAT ── -->
+  <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20atendimento%20no%20Espaço%20Lavare." target="_blank" class="wa-float" id="waFloat">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Agendar agora
+  </a>
+
+  <!-- GSAP + plugins via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/SplitText.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    // Só esconde elementos quando GSAP está pronto
+    document.body.classList.add('js-ready');
+
+    /* ════════════════════════════════════
+       NAV
+    ════════════════════════════════════ */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 60), { passive: true });
+
+    /* ════════════════════════════════════
+       HAMBURGER / MOBILE MENU
+    ════════════════════════════════════ */
+    const ham = document.getElementById('navHam');
+    const mob = document.getElementById('mobMenu');
+    ham.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+    function closeMob() { ham.classList.remove('open'); mob.classList.remove('open'); }
+
+    /* ════════════════════════════════════
+       HERO — timeline de entrada
+    ════════════════════════════════════ */
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const rows = document.querySelectorAll('.hero-h1 .row span');
+
+      gsap.set('.hero-tag',  { autoAlpha: 0, y: 16 });
+      gsap.set(rows,         { yPercent: 110 });
+      gsap.set('.hero-desc', { autoAlpha: 0, y: 20 });
+      gsap.set('.hero-ctas', { autoAlpha: 0, y: 16 });
+      // forçar visibilidade dos containers (css js-ready não afeta eles diretamente)
+      gsap.set(['.hero-tag','.hero-desc','.hero-ctas'], { visibility: 'visible' });
+
+      const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+      heroTl
+        .to('.hero-tag',  { autoAlpha: 1, y: 0, duration: .7 }, 0.2)
+        .to(rows,         { yPercent: 0, duration: 1.1, stagger: 0.13 }, 0.38)
+        .to('.hero-desc', { autoAlpha: 1, y: 0, duration: .85 }, 0.88)
+        .to('.hero-ctas', { autoAlpha: 1, y: 0, duration: .7  }, 1.08);
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(['.hero-tag', '.hero-desc', '.hero-ctas'], { autoAlpha: 1, y: 0 });
+      gsap.set('.hero-h1 .row span', { yPercent: 0 });
+    });
+
+    /* ════════════════════════════════════
+       HERO PHOTO — parallax suave
+    ════════════════════════════════════ */
+    gsap.to('.hero-photo', {
+      yPercent: 12,
+      ease: "none",
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.8
+      }
+    });
+
+    /* ════════════════════════════════════
+       DIFERENCIAIS STRIP
+    ════════════════════════════════════ */
+    ScrollTrigger.batch('.strip-item', {
+      start: 'top 88%',
+      onEnter: els => gsap.fromTo(els,
+        { autoAlpha: 0, y: 28 },
+        { autoAlpha: 1, y: 0, duration: .7, stagger: .1, ease: 'power3.out' }
+      )
+    });
+
+    /* ════════════════════════════════════
+       SEÇÕES GENÉRICAS [data-r]
+    ════════════════════════════════════ */
+    document.querySelectorAll('[data-r]').forEach(el => {
+      const dir = el.dataset.r;
+      let fromVars = { autoAlpha: 0, y: 30 };
+      if (dir === 'l') fromVars = { autoAlpha: 0, x: -30, y: 0 };
+      if (dir === 'r') fromVars = { autoAlpha: 0, x:  30, y: 0 };
+      if (dir === 's') fromVars = { autoAlpha: 0, scale: .94, y: 0 };
+
+      const delays = { t1:.07, t2:.14, t3:.21, t4:.28, t5:.35, t6:.42 };
+      let delay = 0;
+      for (const [cls, val] of Object.entries(delays)) {
+        if (el.classList.contains(cls)) { delay = val; break; }
+      }
+
+      gsap.fromTo(el, fromVars,
+        { autoAlpha: 1, y: 0, x: 0, scale: 1, duration: .8, delay,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: 'top 87%', once: true }
+        }
+      );
+    });
+
+    /* ════════════════════════════════════
+       SERVIÇOS — cards com stagger
+    ════════════════════════════════════ */
+    ScrollTrigger.batch('.srv-card', {
+      start: 'top 88%',
+      onEnter: els => gsap.fromTo(els,
+        { autoAlpha: 0, y: 40 },
+        { autoAlpha: 1, y: 0, duration: .75, stagger: .1, ease: 'power3.out' }
+      )
+    });
+
+    /* ════════════════════════════════════
+       GALERIA — items com stagger
+    ════════════════════════════════════ */
+    ScrollTrigger.batch('.gal-item', {
+      start: 'top 90%',
+      onEnter: els => gsap.fromTo(els,
+        { autoAlpha: 0, scale: .92 },
+        { autoAlpha: 1, scale: 1, duration: .65, stagger: .07, ease: 'power2.out' }
+      )
+    });
+
+    /* ════════════════════════════════════
+       TÍTULO SOBRE — scrub parallax
+    ════════════════════════════════════ */
+    gsap.from('.sobre-title', {
+      autoAlpha: 0, y: 50,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: '.sobre-wrap',
+        start: 'top 72%',
+        end: 'top 28%',
+        scrub: 1
+      }
+    });
+
+    /* ════════════════════════════════════
+       INFO CARDS
+    ════════════════════════════════════ */
+    ScrollTrigger.batch('.info-card', {
+      start: 'top 88%',
+      onEnter: els => gsap.fromTo(els,
+        { autoAlpha: 0, x: 24 },
+        { autoAlpha: 1, x: 0, duration: .65, stagger: .1, ease: 'power3.out' }
+      )
+    });
+
+    /* ════════════════════════════════════
+       CTA FINAL — SplitText linha a linha
+    ════════════════════════════════════ */
+    const ctaH2 = document.querySelector('.cta-h2');
+    if (ctaH2) {
+      const split = new SplitText(ctaH2, { type: 'lines', linesClass: 'split-line' });
+      split.lines.forEach((line, i) => {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'overflow:hidden;display:block';
+        line.parentNode.insertBefore(wrap, line);
+        wrap.appendChild(line);
+        gsap.from(line, {
+          yPercent: 105,
+          duration: 1.1,
+          delay: i * 0.14,
+          ease: 'power4.out',
+          scrollTrigger: { trigger: ctaH2, start: 'top 82%', once: true }
+        });
+      });
+    }
+
+    /* ════════════════════════════════════
+       WA FLOAT — ocultar no CTA
+    ════════════════════════════════════ */
+    const waFloat = document.getElementById('waFloat');
+    ScrollTrigger.create({
+      trigger: '#agendar',
+      start: 'top 70%',
+      end: 'bottom top',
+      onEnter:     () => gsap.to(waFloat, { autoAlpha: 0, duration: .3 }),
+      onLeave:     () => gsap.to(waFloat, { autoAlpha: 1, duration: .3 }),
+      onEnterBack: () => gsap.to(waFloat, { autoAlpha: 0, duration: .3 }),
+      onLeaveBack: () => gsap.to(waFloat, { autoAlpha: 1, duration: .3 })
+    });
+
+    /* ════════════════════════════════════
+       GALLERY FILTER
+    ════════════════════════════════════ */
+    document.querySelectorAll('.gal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gal-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.gal-item').forEach(item => {
+          const show = f === 'todos' || item.dataset.cat === f;
+          if (show) {
+            item.style.display = '';
+            gsap.fromTo(item,
+              { autoAlpha: 0, scale: .92 },
+              { autoAlpha: 1, scale: 1, duration: .45, ease: 'power2.out' }
+            );
+          } else {
+            gsap.to(item, {
+              autoAlpha: 0, duration: .2,
+              onComplete: () => item.style.display = 'none'
+            });
+          }
+        });
+        ScrollTrigger.refresh();
+      });
+    });
+
+    /* ════════════════════════════════════
+       LIGHTBOX
+    ════════════════════════════════════ */
+    const lb      = document.getElementById('lightbox');
+    const lbArt   = document.getElementById('lbArt');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc  = document.getElementById('lbDesc');
+
+    document.querySelectorAll('.gal-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lbTitle.textContent = item.dataset.title || '';
+        lbDesc.textContent  = item.dataset.desc  || '';
+        const art = item.querySelector('.gal-art');
+        lbArt.innerHTML = art ? art.innerHTML : '';
+        lbArt.style.background = getComputedStyle(item).background;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        gsap.fromTo('.lightbox-inner',
+          { scale: .88, autoAlpha: 0 },
+          { scale: 1, autoAlpha: 1, duration: .5, ease: 'back.out(1.4)' }
+        );
+      });
+    });
+
+    function closeLb() {
+      gsap.to('.lightbox-inner', {
+        scale: .92, autoAlpha: 0, duration: .28, ease: 'power3.in',
+        onComplete: () => { lb.classList.remove('open'); document.body.style.overflow = ''; }
+      });
+    }
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
